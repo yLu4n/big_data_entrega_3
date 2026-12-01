@@ -1,6 +1,12 @@
 # Empreendedorismo Feminino na Bahia
 
-Dashboard Plotly Dash com API REST própria para os dados da PNAD Contínua. Fluxo: **base tratada → API HTTP → dashboard**, mantendo os seis indicadores, filtros, gráficos interseccionais e exportação CSV.
+Dashboard com API REST própria para os dados da PNAD Contínua. Fluxo: **base tratada → API HTTP → dashboard**, mantendo os seis indicadores, filtros, gráficos interseccionais e exportação CSV. A execução local usa Python e Plotly Dash; a versão pública usa Cloudflare Pages, Worker e Plotly no navegador.
+
+## Dashboard publicado
+
+**[Acessar Empreendedorismo Feminino na Bahia](https://empreendedorismo-feminino-bahia.pages.dev/)**
+
+Disponível em HTTPS, sem depender de um computador ligado. A [API pública](https://empreendedorismo-feminino-bahia.pages.dev/api/v1/observacoes) acompanha a aplicação. O painel consulta a API a cada 60 segundos. A fonte na nuvem é o snapshot da implantação: novos dados exigem gerar e publicar outra versão, sem coleta automática do IBGE. Veja o [guia de publicação na Cloudflare](docs/cloudflare.md).
 
 ## Acesso ao dashboard: execução local em um comando
 
@@ -27,13 +33,13 @@ python scripts/preparar_ambiente.py --recriar
 
 O comando preserva a `.venv` anterior em `tmp/ambientes/`, instala as dependências para o Python atual e valida as importações. O `.env` e os dados permanecem intactos. No VS Code, selecione novamente `.venv\Scripts\python.exe` como interpretador e abra um novo terminal após a reconstrução.
 
-O endereço acima é local e funciona enquanto `run.py` estiver ativo. Esta entrega usa a alternativa de execução local prevista no requisito; não há um link de hospedagem pública.
+O endereço `127.0.0.1` é local e funciona enquanto `run.py` estiver ativo. Para acesso pela internet, use o dashboard publicado na Cloudflare acima.
 
 Se uma versão antiga estiver executando, encerre-a com Ctrl+C no terminal antes de iniciar `run.py`. O iniciador verifica se as portas estão ocupadas para evitar que você continue acessando uma instância antiga.
 
 O projeto não exige banco, senha nem certificado de nuvem. As configurações ficam no `.env`; `.env.example` é o modelo. O dashboard consulta exclusivamente a API, sem leitura direta de arquivo nem troca automática de fonte em caso de erro.
 
-O [guia de implantação e infraestrutura](docs/implantacao.md) detalha os pré-requisitos, a preparação automatizada, portas, configuração, atualização, diagnóstico e pipeline de validação. A preparação inicial também pode ser executada com `python scripts/preparar_ambiente.py`. A entrega usa infraestrutura local e não requer Terraform ou hospedagem adicional. Código, scripts e documentação acompanham esta entrega no repositório [yLu4n/big_data_entrega_3](https://github.com/yLu4n/big_data_entrega_3).
+O [guia de implantação local](docs/implantacao.md) detalha pré-requisitos, portas, configuração e validação do Python/Dash. A preparação inicial também pode ser executada com `python scripts/preparar_ambiente.py`. A hospedagem pública tem [automação, configuração e instruções próprias](docs/cloudflare.md), com teste de equivalência das fórmulas em 84 recortes. Código, scripts e documentação acompanham a entrega no repositório [yLu4n/big_data_entrega_3](https://github.com/yLu4n/big_data_entrega_3).
 
 ## Organização da entrega 3
 

@@ -1,8 +1,10 @@
-# Implantação e infraestrutura do Empreendedorismo Feminino na Bahia
+# Implantação local do Empreendedorismo Feminino na Bahia
+
+Para o dashboard público em **https://empreendedorismo-feminino-bahia.pages.dev/**, consulte o [guia de implantação na Cloudflare](cloudflare.md). As instruções abaixo descrevem especificamente a execução local do Python/Dash e sua API Flask.
 
 ## Escopo da entrega
 
-A implantação suportada é **local**, na máquina do usuário. A camada de visualização adiciona um processo Python com dois serviços HTTP: API de dados e dashboard. Não são provisionados recursos de nuvem, banco de dados, domínio, contêineres ou hospedagem externa.
+Esta modalidade de implantação é **local**, na máquina do usuário. A camada de visualização adiciona um processo Python com dois serviços HTTP: API de dados e dashboard. Os comandos desta página não provisionam recursos de nuvem.
 
 Por isso, **Terraform não é necessário nesta entrega**. A preparação e a inicialização são descritas por scripts de automação que devem acompanhar o código no repositório. A presença dos arquivos na pasta, por si só, não comprova seu versionamento em Git.
 
@@ -125,4 +127,4 @@ A validação inicial foi feita em uma pasta sem Git. A evidência que acompanha
 | Versionamento dos artefatos no repositório | Artefatos incluídos nesta revisão; versões identificadas pelos commits do repositório acima |
 | Terraform | Não aplicável ao escopo atual, que usa automação local |
 
-Uma eventual hospedagem pública exigirá outro plano de implantação e infraestrutura adequada. Os comandos atuais servem ao escopo local; não foi validada operação pública ou em produção.
+A hospedagem pública foi implementada separadamente em Cloudflare Pages/Workers, com instruções e limites descritos em [cloudflare.md](cloudflare.md). Os comandos desta página continuam destinados ao escopo local.

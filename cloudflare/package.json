@@ -1,0 +1,1 @@
+{"name":"empreendedorismo-feminino-bahia-cloudflare","private":true,"type":"module","scripts":{"test":"node --test worker.test.js"}}

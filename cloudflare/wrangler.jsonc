@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "empreendedorismo-feminino-bahia",
+  "pages_build_output_dir": "../output/cloudflare/site",
+  "compatibility_date": "2026-11-30"
+}
